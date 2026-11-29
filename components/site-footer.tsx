@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/cookie-consent";
 
 const nav = [
   ["About Us", "/about-us/"],
@@ -6,7 +7,8 @@ const nav = [
   ["Our Services", "/our-services/"],
   ["Our Facility", "/facilities/"],
   ["Contact", "/contact-us/"],
-  ["Privacy Policy", "/privacy-policy/"],
+  ["Privacy Notice", "/privacy-policy/"],
+  ["Cookie Policy", "/cookie-policy/"],
 ];
 
 export function SiteFooter() {
@@ -23,7 +25,7 @@ export function SiteFooter() {
             <img src="/images/cinalt-logo-white.svg" alt="CINALT Resources Nigeria Limited, Fluids & Offshore Solutions" width={170} height={71} />
           </Link>
           <p>Specialty chemicals and offshore solutions, backed by local production and technical support.</p>
-          <p className="footer-parent">A <a href="https://primeatlanticgroup.com/service/cinalt-resources-nigeria-limited/" target="_blank" rel="noreferrer">Prime Atlantic company <span aria-hidden="true">↗</span></a></p>
+          <p className="footer-parent">A <a href="https://primeatlanticnigeria.com" target="_blank" rel="noreferrer">Prime Atlantic company <span aria-hidden="true">↗</span></a></p>
           <Link className="button button-light" href="/contact-us?topic=quote">Get a quote <span aria-hidden="true">→</span></Link>
         </div>
         <div>
@@ -48,7 +50,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} Cinalt Resources Limited. A Prime Atlantic company.</span>
-        <span>Specialty chemicals · Lagos · Port Harcourt</span>
+        <span className="footer-legal"><Link href="/privacy-policy/">Privacy Notice</Link><Link href="/cookie-policy/">Cookie Policy</Link><CookieSettingsButton /></span>
       </div>
     </footer>
   );
