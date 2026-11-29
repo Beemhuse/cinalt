@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/cookie-consent";
 
 const nav = [
   ["About Us", "/about-us/"],
@@ -49,7 +50,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} Cinalt Resources Limited. A Prime Atlantic company.</span>
-        <span className="footer-legal"><Link href="/privacy-policy/">Privacy Notice</Link><Link href="/cookie-policy/">Cookie Policy</Link></span>
+        <span className="footer-legal"><Link href="/privacy-policy/">Privacy Notice</Link><Link href="/cookie-policy/">Cookie Policy</Link><CookieSettingsButton /></span>
       </div>
     </footer>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { LegalDocument, type LegalSection } from "@/components/legal-document";
+import { CookieSettingsButton } from "@/components/cookie-consent";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
@@ -48,7 +49,7 @@ const sections: LegalSection[] = [
     title: "How to reject cookies",
     blocks: [
       "If you don’t want to receive cookies, you can update your settings in our cookie management portal here:",
-      <p key="s"><strong>Cookies Settings</strong></p>,
+      <p key="s"><CookieSettingsButton className="button button-primary">Cookies Settings <span aria-hidden="true">⚙</span></CookieSettingsButton></p>,
       "You can click on the Cookies Settings tab at the bottom page of our website to update your preferences. Alternatively, you can also alter your browser settings. The procedure for doing so varies from one browser application to another. If you wish to reject cookies from our site, but wish to accept those from other sites, you may choose the option in your browser settings to receive a notice before a cookie is stored on your device.",
       "By disabling cookies, you may be prevented from accessing some features of our site or certain content or functionality may not be available.",
     ],
@@ -57,12 +58,13 @@ const sections: LegalSection[] = [
     id: "cookies-list",
     title: "Cookies List",
     blocks: [
-      "This website does not currently set any cookies. It stores the item below in your browser’s session storage, which works in a similar way to a session cookie.",
+      "This website does not currently set any cookies. It stores the items below in your browser’s storage, which work in a similar way to cookies.",
       <div key="t" className="legal-table-wrap">
         <table className="legal-table">
           <thead><tr><th>Name</th><th>Category</th><th>Type</th><th>Lifespan</th><th>Purpose</th></tr></thead>
           <tbody>
             <tr><td><code>cinalt-preloaded</code></td><td>Strictly necessary</td><td>First party (session storage)</td><td>Until you close the browser tab</td><td>Remembers that the loading screen has already been shown, so it is not repeated on every page. Stores no personal data.</td></tr>
+            <tr><td><code>cinalt-cookie-consent</code></td><td>Strictly necessary</td><td>First party (local storage)</td><td>12 months, then you are asked again</td><td>Remembers your cookie choices so the cookie banner is not shown on every visit. Stores no personal data.</td></tr>
           </tbody>
         </table>
       </div>,

@@ -250,7 +250,9 @@ export function MotionShell({ children }: { children: ReactNode }) {
       if (element) { event.preventDefault(); lenis.scrollTo(element, { offset: -96, duration: 1.2 }); }
     };
     document.addEventListener("click", onAnchor);
-    return () => { gsap.ticker.remove(raf); document.removeEventListener("click", onAnchor); lenis.destroy(); };
+    const onLock = (e: Event) => { if ((e as CustomEvent<boolean>).detail) lenis.stop(); else lenis.start(); };
+    window.addEventListener("cinalt:scroll-lock", onLock);
+    return () => { gsap.ticker.remove(raf); document.removeEventListener("click", onAnchor); window.removeEventListener("cinalt:scroll-lock", onLock); lenis.destroy(); };
   }, []);
 
   // Route change: indigo curtain with a red edge wipes up off the new page.
