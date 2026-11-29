@@ -59,7 +59,7 @@ export default function HomePage() {
           </div>
           <div className="ax-stats">
             {stats.map((s) => (
-              <article className="ax-stat" key={s.title} data-reveal>
+              <article className="ax-stat" key={s.title}>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
                 <strong><Counter value={s.value} label={s.title} />{s.suffix && <small>{s.suffix}</small>}</strong>

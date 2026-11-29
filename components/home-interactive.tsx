@@ -228,7 +228,7 @@ export function WhyRows() {
       </div>
       <ul className="ax-rows">
         {reasons.map((r, i) => (
-          <li key={r.title} className={`ax-row ${i === active ? "is-active" : ""}`} onMouseEnter={() => setActive(i)} tabIndex={0} onFocus={() => setActive(i)} data-reveal>
+          <li key={r.title} className={`ax-row ${i === active ? "is-active" : ""}`} onMouseEnter={() => setActive(i)} tabIndex={0} onFocus={() => setActive(i)}>
             <h3>{r.title}</h3>
             <p>{r.text}</p>
             <i aria-hidden="true">↗</i>
