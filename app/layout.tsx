@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Cursor, MobileActionBar, MotionShell, Preloader, ScrollProgress } from "@/components/motion-system";
+import "@fontsource-variable/archivo/standard.css";
+import "@fontsource-variable/inter-tight/index.css";
 import "./globals.css";
 
 export const runtime = "nodejs";

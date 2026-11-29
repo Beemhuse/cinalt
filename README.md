@@ -1,6 +1,6 @@
 # CINALT Resources website
 
-A multi-page Next.js App Router site for CINALT Resources Limited, built with TypeScript and designed around CINALT's brand palette and Inter Display typography.
+A multi-page Next.js App Router site for CINALT Resources Limited, built with TypeScript and designed around CINALT's brand palette, with an industrial layout system (inspired by the Axtira template), Archivo display type and Inter Tight body text.
 
 ## Requirements
 
