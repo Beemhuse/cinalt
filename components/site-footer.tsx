@@ -6,7 +6,8 @@ const nav = [
   ["Our Services", "/our-services/"],
   ["Our Facility", "/facilities/"],
   ["Contact", "/contact-us/"],
-  ["Privacy Policy", "/privacy-policy/"],
+  ["Privacy Notice", "/privacy-policy/"],
+  ["Cookie Policy", "/cookie-policy/"],
 ];
 
 export function SiteFooter() {
@@ -48,7 +49,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} Cinalt Resources Limited. A Prime Atlantic company.</span>
-        <span>Specialty chemicals · Lagos · Port Harcourt</span>
+        <span className="footer-legal"><Link href="/privacy-policy/">Privacy Notice</Link><Link href="/cookie-policy/">Cookie Policy</Link></span>
       </div>
     </footer>
   );
