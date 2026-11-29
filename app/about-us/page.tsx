@@ -51,7 +51,7 @@ export default function AboutPage() {
             <article><span className="usp-icon">03</span><h3>Global partnerships</h3><p>Authorised access to specialist offshore, drilling and marine product portfolios.</p></article>
             <article><span className="usp-icon">04</span><h3>Reliable distribution</h3><p>Distribution assets in Lagos and Port Harcourt, with logistics support for customers nationwide.</p></article>
           </div>
-          <p className="prime-atlantic-link">CINALT is part of the <a href="https://primeatlanticgroup.com/service/cinalt-resources-nigeria-limited/" target="_blank" rel="noreferrer">Prime Atlantic Group <span aria-hidden="true">↗</span></a>.</p>
+          <p className="prime-atlantic-link">CINALT is part of the <a href="https://primeatlanticnigeria.com" target="_blank" rel="noreferrer">Prime Atlantic Group <span aria-hidden="true">↗</span></a>.</p>
           <div className="about-cta"><a className="button button-primary" href="/facilities">See our facility <span aria-hidden="true">→</span></a><a className="text-link" href="/contact-us">Contact Cinalt <span aria-hidden="true">→</span></a></div>
         </div>
       </section>

@@ -31,7 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const companySchema = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", "@id": "https://cinalt.com/#organization", name: "CINALT Resources Limited", url: "https://cinalt.com", logo: "https://cinalt.com/images/cinalt-company-logo.jpg", email: "info@cinalt.com", parentOrganization: { "@type": "Organization", name: "Prime Atlantic Group", url: "https://primeatlanticgroup.com" } },
+      { "@type": "Organization", "@id": "https://cinalt.com/#organization", name: "CINALT Resources Limited", url: "https://cinalt.com", logo: "https://cinalt.com/images/cinalt-company-logo.jpg", email: "info@cinalt.com", parentOrganization: { "@type": "Organization", name: "Prime Atlantic Group", url: "https://primeatlanticnigeria.com" } },
       { "@type": "LocalBusiness", name: "CINALT Resources Limited - Lagos Office", parentOrganization: { "@id": "https://cinalt.com/#organization" }, address: { "@type": "PostalAddress", streetAddress: "1st/2nd Floor, TCF Tower, 33 Adeola Hopewell Street, Victoria Island", addressLocality: "Lagos", addressCountry: "NG" }, telephone: "+2342014606130" },
       { "@type": "LocalBusiness", name: "CINALT Resources Limited - Port Harcourt Office", parentOrganization: { "@id": "https://cinalt.com/#organization" }, address: { "@type": "PostalAddress", streetAddress: "Trans Amadi Facilities Limited, Plot 129-132, Trans Amadi Layout, Former Michelin Yard", addressLocality: "Port Harcourt", addressCountry: "NG" }, telephone: "+23484557121" },
     ],

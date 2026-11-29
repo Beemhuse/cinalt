@@ -23,7 +23,7 @@ export function SiteFooter() {
             <img src="/images/cinalt-logo-white.svg" alt="CINALT Resources Nigeria Limited, Fluids & Offshore Solutions" width={170} height={71} />
           </Link>
           <p>Specialty chemicals and offshore solutions, backed by local production and technical support.</p>
-          <p className="footer-parent">A <a href="https://primeatlanticgroup.com/service/cinalt-resources-nigeria-limited/" target="_blank" rel="noreferrer">Prime Atlantic company <span aria-hidden="true">↗</span></a></p>
+          <p className="footer-parent">A <a href="https://primeatlanticnigeria.com" target="_blank" rel="noreferrer">Prime Atlantic company <span aria-hidden="true">↗</span></a></p>
           <Link className="button button-light" href="/contact-us?topic=quote">Get a quote <span aria-hidden="true">→</span></Link>
         </div>
         <div>
