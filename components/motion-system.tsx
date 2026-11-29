@@ -3,42 +3,72 @@
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { SiteImage } from "@/components/site-image";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export function useReveal(scope?: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
     const root = scope?.current ?? document.body;
+    const splits: SplitText[] = [];
     const context = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-reveal], .section-heading, .strength-card, .capability-card, .product-card, .marine-product, .service-list-grid article, .value-card, .usp-grid article, .facility-gallery figure", root).forEach((element) => {
+      // Headings rise line by line from behind a mask.
+      gsap.utils.toArray<HTMLElement>("[data-split], .section-heading h2", document.body).forEach((element) => {
+        if (element.closest(".page-hero, .ax-hero")) return;
+        const split = SplitText.create(element, { type: "lines", mask: "lines", linesClass: "split-line" });
+        splits.push(split);
+        gsap.from(split.lines, {
+          yPercent: 105,
+          duration: 1.05,
+          ease: "power4.out",
+          stagger: 0.09,
+          scrollTrigger: { trigger: element, start: "top 88%", once: true },
+        });
+      });
+
+      // Images wipe up from the bottom while settling from a slight zoom.
+      gsap.utils.toArray<HTMLElement>("[data-img-reveal], .split-image, .service-image, .facility-gallery figure, .image-story-grid > img, .safety-grid > img, .product-section-heading > img", root).forEach((element) => {
+        const image = element.tagName === "IMG" ? null : element.querySelector("img");
+        const timeline = gsap.timeline({ scrollTrigger: { trigger: element, start: "top 85%", once: true } });
+        timeline.fromTo(element, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power4.inOut" });
+        if (image) timeline.fromTo(image, { scale: 1.25 }, { scale: 1, duration: 1.6, ease: "power3.out" }, 0);
+      });
+
+      // Cards and rows fade up, staggered per group.
+      const groups = new Map<Element, HTMLElement[]>();
+      gsap.utils.toArray<HTMLElement>("[data-reveal], .value-card, .usp-grid article, .product-card, .product-list-grid article, .marine-product, .service-list-grid article, .contact-detail-item, .mission-grid article, .capacity-card", root).forEach((element) => {
+        const parent = element.parentElement ?? root;
+        groups.set(parent, [...(groups.get(parent) ?? []), element]);
+      });
+      groups.forEach((elements, parent) => {
         gsap.fromTo(
-          element,
-          { autoAlpha: 0, y: 12 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.78,
-            ease: "power3.out",
-            scrollTrigger: { trigger: element, start: "top 88%", once: true },
-          },
+          elements,
+          { autoAlpha: 0, y: 28 },
+          { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, scrollTrigger: { trigger: parent, start: "top 85%", once: true } },
         );
       });
     }, root);
-    return () => context.revert();
+    return () => {
+      context.revert();
+      splits.forEach((split) => split.revert());
+    };
   }, [scope]);
+}
+
+function PageReveal({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useReveal(ref);
+  return <div ref={ref}>{children}</div>;
 }
 
 export function MotionShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const scope = useRef<HTMLDivElement>(null);
-  useReveal(scope);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,7 +107,7 @@ export function MotionShell({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   return (
-    <div ref={scope} className="motion-scope">
+    <div className="motion-scope">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={pathname}
@@ -87,7 +117,7 @@ export function MotionShell({ children }: { children: ReactNode }) {
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.38, ease: [0.65, 0, 0.15, 1] }}
         >
-          {children}
+          <PageReveal>{children}</PageReveal>
         </motion.div>
       </AnimatePresence>
     </div>
@@ -135,8 +165,9 @@ export function Preloader() {
   return (
     <div className="preloader" role="status" aria-label="Loading CINALT Resources">
       <div className="preloader-mark">
-        <SiteImage src="/images/cinalt-company-logo.jpg" alt="CINALT Resources" width={430} height={180} priority sizes="240px" />
-        <span className="preloader-liquid" style={{ transform: `scaleY(${progress / 100})` }} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/cinalt-logo-white.svg" alt="CINALT Resources" width={220} height={92} />
+        <span className="preloader-liquid" style={{ transform: `scaleY(${1 - progress / 100})` }} />
       </div>
       <div className="preloader-meta"><span>FLUIDS THAT PERFORM</span><span>{String(progress).padStart(2, "0")}%</span></div>
     </div>
