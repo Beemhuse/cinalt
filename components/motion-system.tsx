@@ -24,8 +24,22 @@ const TILT = ".product-card, .usp-grid article, .ax-stat, .capacity-card, .ax-he
 /* ---------------------------------------------------------------- reveals */
 export function useReveal(scope: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
-    if (reducedMotion()) return;
     const root = scope.current ?? document.body;
+    if (reducedMotion()) {
+      // Less motion requested: content still fades in as it arrives, without movement.
+      const ctx = gsap.context(() => {
+        const groups = new Map<Element, HTMLElement[]>();
+        gsap.utils.toArray<HTMLElement>(`${POP}, .ax-stat, .ax-row, ${SPLIT}, ${IMAGES}, .eyebrow, .ax-big`, root).forEach((el) => {
+          if (el.closest(".page-hero, .ax-hero")) return;
+          const parent = el.parentElement ?? root;
+          groups.set(parent, [...(groups.get(parent) ?? []), el]);
+        });
+        groups.forEach((els, parent) => {
+          gsap.fromTo(els, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9, ease: "power1.out", stagger: 0.12, scrollTrigger: { trigger: parent, start: "top 88%", once: true } });
+        });
+      }, root);
+      return () => ctx.revert();
+    }
     const splits: SplitText[] = [];
     const mm = gsap.matchMedia();
 
@@ -242,7 +256,11 @@ export function MotionShell({ children }: { children: ReactNode }) {
   // Route change: indigo curtain with a red edge wipes up off the new page.
   useIsoLayoutEffect(() => {
     if (first.current) { first.current = false; return; }
-    if (reducedMotion() || !curtain.current || !page.current) return;
+    if (!curtain.current || !page.current) return;
+    if (reducedMotion()) {
+      const fade = gsap.from(page.current, { autoAlpha: 0, duration: 0.5, ease: "power1.out" });
+      return () => { fade.kill(); };
+    }
     const tl = gsap.timeline();
     tl.set(curtain.current, { yPercent: 0, autoAlpha: 1 })
       .from(page.current, { y: 80, autoAlpha: 0, duration: 0.9, ease: "expo.out" }, 0.25)
@@ -360,7 +378,7 @@ export function Counter({ value, suffix = "", label }: { value: number; suffix?:
   const [display, setDisplay] = useState(value);
   useEffect(() => {
     const node = ref.current;
-    if (!node || reducedMotion()) return;
+    if (!node) return;
     setDisplay(0);
     const state = { n: 0 };
     const tween = gsap.to(state, {

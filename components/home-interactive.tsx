@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MagneticButton } from "@/components/motion-system";
 import { SiteImage } from "@/components/site-image";
-
-const prefersReduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------------- Hero slider ---------------- */
 const slides = [
@@ -35,30 +33,59 @@ const SLIDE_MS = 7000;
 
 export function HeroSlider() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [auto, setAuto] = useState(true);
-  const go = useCallback((next: number) => setIndex((next + slides.length) % slides.length), []);
+  const [leaving, setLeaving] = useState<number | null>(null);
+  const [dir, setDir] = useState(1);
+  const [hidden, setHidden] = useState(false);
+  const drag = useRef<{ x: number; y: number } | null>(null);
 
-  useEffect(() => { if (prefersReduced()) setAuto(false); }, []);
+  const go = useCallback((next: number, direction = 1) => {
+    setIndex((current) => {
+      const target = (next + slides.length) % slides.length;
+      if (target === current) return current;
+      setLeaving(current);
+      setDir(direction);
+      return target;
+    });
+  }, []);
+
+  // Autoplay: every 7 seconds, always. Only waits while the browser tab is hidden.
   useEffect(() => {
-    if (!auto || paused) return;
-    const t = window.setTimeout(() => go(index + 1), SLIDE_MS);
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+  useEffect(() => {
+    if (hidden) return;
+    const t = window.setTimeout(() => go(index + 1, 1), SLIDE_MS);
     return () => window.clearTimeout(t);
-  }, [index, paused, auto, go]);
+  }, [index, hidden, go]);
+
+  // Swipe / drag to change slides.
+  const onPointerDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    drag.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const start = drag.current;
+    drag.current = null;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - start.y)) go(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  };
 
   const slide = slides[index];
   return (
     <section
-      className={`ax-hero ${paused ? "is-paused" : ""}`}
+      className={`ax-hero ${hidden ? "is-paused" : ""}`}
+      data-dir={dir}
       aria-roledescription="carousel"
       aria-label="Cinalt highlights"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => { drag.current = null; }}
     >
       {slides.map((s, i) => (
-        <div key={s.image} className={`ax-hero-slide ${i === index ? "is-active" : ""}`} aria-hidden={i !== index}>
+        <div key={s.image} className={`ax-hero-slide ${i === index ? "is-active" : i === leaving ? "is-leaving" : ""}`} aria-hidden={i !== index}>
           <SiteImage src={s.image} alt="" priority={i === 0} sizes="100vw" width={1600} height={1100} />
         </div>
       ))}
@@ -82,8 +109,8 @@ export function HeroSlider() {
         </div>
       </div>
       <div className="ax-hero-rail">
-        <button className="ax-round" type="button" aria-label="Next slide" onClick={() => go(index + 1)}>→</button>
-        <button className="ax-round" type="button" aria-label="Previous slide" onClick={() => go(index - 1)}>←</button>
+        <button className="ax-round" type="button" aria-label="Next slide" onClick={() => go(index + 1, 1)}>→</button>
+        <button className="ax-round" type="button" aria-label="Previous slide" onClick={() => go(index - 1, -1)}>←</button>
       </div>
       <div className="ax-hero-foot">
         <div className="shell">
@@ -95,9 +122,9 @@ export function HeroSlider() {
                 type="button"
                 aria-label={`Show slide ${i + 1}`}
                 aria-current={i === index}
-                className={i === index ? (auto ? "is-active" : "is-done") : i < index ? "is-done" : ""}
+                className={i === index ? "is-active" : i < index ? "is-done" : ""}
                 style={{ ["--dur" as string]: `${SLIDE_MS}ms` }}
-                onClick={() => go(i)}
+                onClick={() => go(i, i < index ? -1 : 1)}
               ><i key={i === index ? `a${index}` : "i"} /></button>
             ))}
           </div>
